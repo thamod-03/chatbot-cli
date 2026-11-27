@@ -1,20 +1,22 @@
 # Chat Bot
 
-A simple command-line chatbot built with Python and the OpenAI-compatible API.
+A lightweight command-line chatbot built with Python and the OpenAI-compatible API. Responses are streamed directly to the terminal, and prompts are limited to 10 tokens.
 
 ## Requirements
 
 - Python 3.14
 - Pipenv
-- An API key for your OpenAI-compatible provider
+- An API key from an OpenAI-compatible provider
 
 ## Setup
+
+Install the project dependencies:
 
 ```powershell
 pipenv sync
 ```
 
-Set the following values in `.env`:
+Create a `.env` file in the project directory:
 
 ```env
 OPENAI_API_KEY=your_api_key
@@ -22,7 +24,7 @@ OPENAI_API_BASE_URL=https://api.groq.com/openai/v1
 OPENAI_MODEL=openai/gpt-oss-20b
 ```
 
-`OPENAI_API_BASE_URL` is optional for providers using the standard OpenAI endpoint.
+Use the base URL and model required by your provider. `OPENAI_API_BASE_URL` is optional when using the standard OpenAI API endpoint. If `OPENAI_MODEL` is omitted, the application defaults to `openai/gpt-oss-20b`.
 
 ## Run
 
@@ -30,8 +32,8 @@ OPENAI_MODEL=openai/gpt-oss-20b
 pipenv run python chat_bot.py
 ```
 
-Enter a message at the prompt. Type `q` or press `Ctrl+C` to exit.
+Enter prompts of up to 10 tokens. Type `q` to exit, or press `Ctrl+C`.
 
 ## Security
 
-Never commit `.env` or share API keys. Revoke and replace any key that has been exposed.
+Keep your API key private and do not commit `.env` to version control.
